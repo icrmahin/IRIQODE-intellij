@@ -1,0 +1,50 @@
+<scheme name="IRIQODE" version="142" parent_scheme="Darcula">
+  <metaInfo><property name="created">2026-11-30</property></metaInfo>
+  <colors>
+    <option name="CARET_COLOR" value="FF806B"/>
+    <option name="SELECTION_BACKGROUND" value="30344A"/>
+    <option name="SELECTION_FOREGROUND" value="E8EAF0"/>
+    <option name="LINE_NUMBER" value="4F5868"/>
+    <option name="GUTTER_BACKGROUND" value="090B10"/>
+    <option name="INDENT_GUIDE" value="252936"/>
+    <option name="SELECTED_INDENT_GUIDE" value="737C8D"/>
+    <option name="RIGHT_MARGIN_COLOR" value="252936"/>
+    <option name="WHITESPACES" value="252936"/>
+  </colors>
+  <attributes>
+    <option name="DEFAULT_TEXT"><value><option name="FOREGROUND" value="E8EAF0"/></value></option>
+    <option name="TEXT"><value><option name="FOREGROUND" value="E8EAF0"/></value></option>
+    <option name="KEYWORD"><value><option name="FOREGROUND" value="A58BFF"/><option name="FONT_TYPE" value="1"/></value></option>
+    <option name="NUMBER"><value><option name="FOREGROUND" value="F2B879"/></value></option>
+    <option name="STRING"><value><option name="FOREGROUND" value="E6A5C7"/></value></option>
+    <option name="VALID_STRING_ESCAPE"><value><option name="FOREGROUND" value="64D3DB"/></value></option>
+    <option name="INVALID_STRING_ESCAPE"><value><option name="FOREGROUND" value="FF6B78"/></value></option>
+    <option name="LINE_COMMENT"><value><option name="FOREGROUND" value="737C8D"/><option name="FONT_TYPE" value="2"/></value></option>
+    <option name="BLOCK_COMMENT"><value><option name="FOREGROUND" value="737C8D"/><option name="FONT_TYPE" value="2"/></value></option>
+    <option name="DOC_COMMENT"><value><option name="FOREGROUND" value="737C8D"/></value></option>
+    <option name="FUNCTION_DECLARATION"><value><option name="FOREGROUND" value="72C9FF"/></value></option>
+    <option name="FUNCTION_CALL"><value><option name="FOREGROUND" value="72C9FF"/></value></option>
+    <option name="METHOD_DECLARATION"><value><option name="FOREGROUND" value="72C9FF"/></value></option>
+    <option name="METHOD_CALL"><value><option name="FOREGROUND" value="72C9FF"/></value></option>
+    <option name="CLASS_NAME"><value><option name="FOREGROUND" value="64D9DC"/></value></option>
+    <option name="INTERFACE_NAME"><value><option name="FOREGROUND" value="64D9DC"/></value></option>
+    <option name="PARAMETER"><value><option name="FOREGROUND" value="F39A86"/></value></option>
+    <option name="LOCAL_VARIABLE"><value><option name="FOREGROUND" value="FF806B"/></value></option>
+    <option name="INSTANCE_FIELD"><value><option name="FOREGROUND" value="E995B9"/></value></option>
+    <option name="STATIC_FIELD"><value><option name="FOREGROUND" value="C18BDF"/></value></option>
+    <option name="CONSTANT"><value><option name="FOREGROUND" value="C18BDF"/></value></option>
+    <option name="ANNOTATION_NAME_ATTRIBUTES"><value><option name="FOREGROUND" value="F2B879"/></value></option>
+    <option name="METADATA"><value><option name="FOREGROUND" value="9294F5"/></value></option>
+    <option name="OPERATION_SIGN"><value><option name="FOREGROUND" value="C5CAD6"/></value></option>
+    <option name="PARENTHS"><value><option name="FOREGROUND" value="AEB6C5"/></value></option>
+    <option name="BRACES"><value><option name="FOREGROUND" value="AEB6C5"/></value></option>
+    <option name="BRACKETS"><value><option name="FOREGROUND" value="AEB6C5"/></value></option>
+    <option name="COMMA"><value><option name="FOREGROUND" value="AEB6C5"/></value></option>
+    <option name="DOT"><value><option name="FOREGROUND" value="AEB6C5"/></value></option>
+    <option name="BAD_CHARACTER"><value><option name="FOREGROUND" value="FFFFFF"/><option name="BACKGROUND" value="FF6B78"/></value></option>
+    <option name="ERRORS_ATTRIBUTES"><value><option name="EFFECT_COLOR" value="FF6B78"/><option name="EFFECT_TYPE" value="1"/></value></option>
+    <option name="WARNINGS_ATTRIBUTES"><value><option name="EFFECT_COLOR" value="F2B879"/><option name="EFFECT_TYPE" value="1"/></value></option>
+    <option name="INFO_ATTRIBUTES"><value><option name="EFFECT_COLOR" value="73AFFF"/><option name="EFFECT_TYPE" value="1"/></value></option>
+    <option name="HYPERLINK_ATTRIBUTES"><value><option name="FOREGROUND" value="73AFFF"/><option name="EFFECT_COLOR" value="73AFFF"/><option name="EFFECT_TYPE" value="4"/></value></option>
+  </attributes>
+</scheme>
