@@ -18,7 +18,7 @@ The UI stays neutral. Syntax color carries semantic meaning.
 
 ## Development
 
-Requirements: JDK 21+ and Gradle 8.13+.
+Requirements: JDK 21+ and Gradle 9.0+.
 
 ```bash
 gradle buildPlugin
