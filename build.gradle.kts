@@ -4,6 +4,7 @@ version = providers.gradleProperty("pluginVersion").get()
 dependencies { intellijPlatform { intellijIdea("2026.2.3") } }
 intellijPlatform {
     pluginConfiguration {
+        id = "com.icrmahin.iriqode"
         name = "IRIQODE"
         version = project.version.toString()
         description = "A spectral dark theme for JetBrains IDEs."
