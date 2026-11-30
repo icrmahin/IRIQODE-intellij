@@ -1,0 +1,13 @@
+<idea-plugin>
+    <id>com.icrmahin.iriqode</id>
+    <name>IRIQODE</name>
+    <vendor url="https://github.com/icrmahin">icrmahin</vendor>
+    <description><![CDATA[
+        <p>A spectral dark theme for JetBrains IDEs.</p>
+        <p>Deep near-black surfaces, restrained UI chrome, and expressive syntax colors.</p>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <themeProvider id="com.icrmahin.iriqode.theme" path="/IRIQODE.theme.json"/>
+    </extensions>
+</idea-plugin>
