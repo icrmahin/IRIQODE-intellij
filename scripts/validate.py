@@ -10,9 +10,11 @@ theme_path = ROOT / "src/main/resources/IRIQODE.theme.json"
 scheme_path = ROOT / "src/main/resources/IRIQODE.xml"
 plugin_path = ROOT / "src/main/resources/META-INF/plugin.xml"
 
+
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(1)
+
 
 try:
     theme = json.loads(theme_path.read_text(encoding="utf-8"))
@@ -38,10 +40,33 @@ except (OSError, ET.ParseError) as exc:
 
 if scheme.tag != "scheme" or scheme.attrib.get("name") != "IRIQODE":
     fail("Editor scheme root/name is invalid.")
+
+# A dark UI theme does not guarantee a dark code editor. The editor canvas
+# must be declared as the TEXT/DEFAULT_TEXT background in the color scheme.
+attributes = scheme.find("attributes")
+if attributes is None:
+    fail("Editor scheme attributes are missing.")
+for attribute_name in ("TEXT", "DEFAULT_TEXT"):
+    attribute = attributes.find(f"./option[@name='{attribute_name}']/value")
+    background = None if attribute is None else attribute.find("./option[@name='BACKGROUND']")
+    if background is None or background.attrib.get("value") != "090B10":
+        fail(f"{attribute_name} must explicitly set editor background to 090B10.")
+
+colors = scheme.find("colors")
+if colors is None:
+    fail("Editor scheme colors are missing.")
+for option_name, expected in {
+    "GUTTER_BACKGROUND": "090B10",
+    "CARET_ROW_COLOR": "11151D",
+}.items():
+    option = colors.find(f"./option[@name='{option_name}']")
+    if option is None or option.attrib.get("value") != expected:
+        fail(f"{option_name} must be {expected}.")
+
 if plugin.findtext("id") != "com.icrmahin.iriqode":
     fail("Plugin ID does not match the project.")
 provider = plugin.find("./extensions/themeProvider")
 if provider is None or provider.attrib.get("path") != "/IRIQODE.theme.json":
     fail("Theme provider registration is missing or incorrect.")
 
-print(f"Validated {len(ui)} UI colors, editor scheme XML, and plugin registration.")
+print(f"Validated {len(ui)} UI colors, dark editor canvas, editor scheme XML, and plugin registration.")
