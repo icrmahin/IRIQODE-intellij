@@ -7,12 +7,17 @@
     <option name="SELECTION_FOREGROUND" value="E8EAF0"/>
     <option name="LINE_NUMBERS_COLOR" value="737C8D"/>
     <option name="GUTTER_BACKGROUND" value="090B10"/>
+    <option name="CARET_ROW_COLOR" value="11151D"/>
     <option name="INDENT_GUIDE" value="252936"/>
     <option name="SELECTED_INDENT_GUIDE" value="737C8D"/>
     <option name="RIGHT_MARGIN_COLOR" value="252936"/>
     <option name="WHITESPACES" value="303747"/>
   </colors>
   <attributes>
+
+    <option name="DEFAULT_TEXT"><value><option name="FOREGROUND" value="E8EAF0"/><option name="BACKGROUND" value="090B10"/></value></option>
+    <option name="TEXT"><value><option name="FOREGROUND" value="E8EAF0"/><option name="BACKGROUND" value="090B10"/></value></option>
+
     <option name="DEFAULT_TEXT">
       <value>
         <option name="FOREGROUND" value="E8EAF0"/>
@@ -25,6 +30,7 @@
         <option name="BACKGROUND" value="090B10"/>
       </value>
     </option>
+
     <option name="KEYWORD"><value><option name="FOREGROUND" value="A58BFF"/><option name="FONT_TYPE" value="1"/></value></option>
     <option name="NUMBER"><value><option name="FOREGROUND" value="F2B879"/></value></option>
     <option name="STRING"><value><option name="FOREGROUND" value="E6A5C7"/></value></option>
