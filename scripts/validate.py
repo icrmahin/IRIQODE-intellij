@@ -29,8 +29,31 @@ ui = theme.get("ui")
 if not isinstance(ui, dict) or not ui:
     fail("Theme UI color map is missing.")
 for key, value in ui.items():
-    if not isinstance(value, str) or not value.startswith("#"):
+    if not isinstance(value, str) or not value.startswith("#") or len(value) != 7:
         fail(f"Invalid UI color value for {key}: {value!r}")
+
+expected_ui = {
+    "Editor.background": "#121111",
+    "Editor.foreground": "#FCFCFC",
+    "Panel.background": "#141414",
+    "ToolWindow.background": "#181818",
+    "MainToolbar.background": "#131211",
+    "Component.background": "#181818",
+    "Component.borderColor": "#494848",
+    "Component.focusedBorderColor": "#FCFCFC",
+    "Menu.selectionBackground": "#2A2926",
+    "Menu.selectionForeground": "#FCFCFC",
+    "List.selectionBackground": "#2A2926",
+    "Tree.selectionBackground": "#2A2926",
+    "Table.selectionBackground": "#2A2926",
+}
+for key, expected in expected_ui.items():
+    if ui.get(key) != expected:
+        fail(f"{key} must be {expected}, got {ui.get(key)!r}")
+
+for forbidden in ("#090B10", "#11151D", "#171C26", "#252936", "#303747", "#30344A"):
+    if forbidden in ui.values():
+        fail(f"Legacy dark UI palette value remains: {forbidden}")
 
 try:
     scheme = ET.parse(scheme_path).getroot()
@@ -47,17 +70,26 @@ attributes = scheme.find("attributes")
 if attributes is None:
     fail("Editor scheme attributes are missing.")
 for attribute_name in ("TEXT", "DEFAULT_TEXT"):
-    attribute = attributes.find(f"./option[@name='{attribute_name}']/value")
-    background = None if attribute is None else attribute.find("./option[@name='BACKGROUND']")
-    if background is None or background.attrib.get("value") != "090B10":
-        fail(f"{attribute_name} must explicitly set editor background to 090B10.")
+    definitions = attributes.findall(f"./option[@name='{attribute_name}']")
+    if len(definitions) != 1:
+        fail(f"{attribute_name} must be defined exactly once.")
+    value = definitions[0].find("./value")
+    background = None if value is None else value.find("./option[@name='BACKGROUND']")
+    foreground = None if value is None else value.find("./option[@name='FOREGROUND']")
+    if background is None or background.attrib.get("value") != "121111":
+        fail(f"{attribute_name} must explicitly set editor background to 121111.")
+    if foreground is None or foreground.attrib.get("value") != "FCFCFC":
+        fail(f"{attribute_name} must explicitly set editor foreground to FCFCFC.")
 
 colors = scheme.find("colors")
 if colors is None:
     fail("Editor scheme colors are missing.")
 for option_name, expected in {
-    "GUTTER_BACKGROUND": "090B10",
-    "CARET_ROW_COLOR": "11151D",
+    "GUTTER_BACKGROUND": "121111",
+    "CARET_ROW_COLOR": "141414",
+    "SELECTION_BACKGROUND": "302F2C",
+    "SELECTION_FOREGROUND": "FCFCFC",
+    "INDENT_GUIDE": "4A4949",
 }.items():
     option = colors.find(f"./option[@name='{option_name}']")
     if option is None or option.attrib.get("value") != expected:
@@ -69,4 +101,20 @@ provider = plugin.find("./extensions/themeProvider")
 if provider is None or provider.attrib.get("path") != "/IRIQODE.theme.json":
     fail("Theme provider registration is missing or incorrect.")
 
-print(f"Validated {len(ui)} UI colors, dark editor canvas, editor scheme XML, and plugin registration.")
+expected_syntax = {
+    "KEYWORD": "A58BFF",
+    "NUMBER": "F2B879",
+    "STRING": "E6A5C7",
+    "FUNCTION_DECLARATION": "72C9FF",
+    "CLASS_NAME": "64D9DC",
+    "PARAMETER": "F39A86",
+    "LOCAL_VARIABLE": "FF806B",
+    "INSTANCE_FIELD": "E995B9",
+    "CONSTANT": "C18BDF",
+}
+for option_name, expected in expected_syntax.items():
+    option = attributes.find(f"./option[@name='{option_name}']/value/option[@name='FOREGROUND']")
+    if option is None or option.attrib.get("value") != expected:
+        fail(f"Syntax color {option_name} changed; expected {expected}.")
+
+print(f"Validated {len(ui)} UI colors, the editor canvas and selections, unchanged syntax colors, and plugin registration.")

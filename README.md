@@ -1,20 +1,21 @@
 # IRIQODE for JetBrains IDEs
 
-A spectral dark theme for IntelliJ IDEA and other IntelliJ Platform-based IDEs.
+A neutral-black dark theme for IntelliJ IDEA and other IntelliJ Platform-based IDEs.
 
-IRIQODE carries the same visual system as the original [VS Code theme](https://github.com/icrmahin/IRIQODE): a deep near-black foundation, restrained charcoal surfaces, and expressive syntax colors spanning coral, rose, violet, indigo, blue, and cyan.
+IRIQODE follows the current VS Code 0.3.0 workbench palette: editor `#121111`, activity/base `#131211`, panels `#141414`, and elevated controls `#181818`. UI text uses `#FCFCFC`; borders use neutral white-blended gray. The existing spectral syntax palette is preserved.
 
 ## Visual system
 
 | Foundation | Spectrum |
 | --- | --- |
-| Editor: `#090B10` | Coral: `#FF806B` |
-| Base surface: `#11151D` | Pink: `#E995B9` |
-| Elevated surface: `#171C26` | Violet: `#C18BDF` |
-| Borders: `#252936` | Indigo: `#9294F5` |
-| Foreground: `#E8EAF0` | Blue: `#73AFFF` · Cyan: `#64D3DB` |
+| Editor | `#121111` | Coral | `#FF806B` |
+| Base / activity | `#131211` | Pink | `#E995B9` |
+| Panels / tabs | `#141414` | Violet | `#C18BDF` |
+| Elevated UI | `#181818` | Indigo | `#9294F5` |
+| Borders | `#494848` | Blue · Cyan | `#73AFFF` · `#64D3DB` |
+| UI foreground | `#FCFCFC` | | |
 
-The UI stays neutral. Syntax color carries semantic meaning.
+The editor scheme explicitly pins both `TEXT` and `DEFAULT_TEXT` to `#121111` with `#FCFCFC` foreground. Popup, menu, list, tree, table, selection, caret-row and gutter colors are independently defined. Syntax colors are unchanged.
 
 ## Development
 
@@ -52,4 +53,4 @@ This repository contains only the JetBrains implementation. The original VS Code
 
 ## Status
 
-Initial scaffold. Descriptor and editor scheme are implemented; visual validation in a running JetBrains IDE is still required before release.
+Dark 0.3.0 palette port implemented. Descriptor validation and plugin packaging run in CI; final appearance still needs a visual check inside the target JetBrains IDE.
