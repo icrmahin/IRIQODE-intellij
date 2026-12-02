@@ -2,15 +2,15 @@
   <metaInfo><property name="created">2026-12-01</property></metaInfo>
   <colors>
     <option name="CARET_COLOR" value="FF806B"/>
-    <option name="CARET_ROW_COLOR" value="141414"/>
-    <option name="SELECTION_BACKGROUND" value="302F2C"/>
-    <option name="SELECTION_FOREGROUND" value="FCFCFC"/>
-    <option name="LINE_NUMBERS_COLOR" value="8A8A8A"/>
-    <option name="GUTTER_BACKGROUND" value="121111"/>
-    <option name="INDENT_GUIDE" value="4A4949"/>
+    <option name="CARET_ROW_COLOR" value="#141414"/>
+    <option name="SELECTION_BACKGROUND" value="#302F2C"/>
+    <option name="SELECTION_FOREGROUND" value="#FCFCFC"/>
+    <option name="LINE_NUMBERS_COLOR" value="#FCFCFC66"/>
+    <option name="GUTTER_BACKGROUND" value="#121111"/>
+    <option name="INDENT_GUIDE" value="#FCFCFC24"/>
     <option name="SELECTED_INDENT_GUIDE" value="8A8A8A"/>
-    <option name="RIGHT_MARGIN_COLOR" value="4A4949"/>
-    <option name="WHITESPACES" value="4A4949"/>
+    <option name="RIGHT_MARGIN_COLOR" value="#FCFCFC33"/>
+    <option name="WHITESPACES" value="#FCFCFC24"/>
   </colors>
   <attributes>
 
@@ -23,7 +23,7 @@
     <option name="TEXT">
       <value>
         <option name="FOREGROUND" value="FCFCFC"/>
-        <option name="BACKGROUND" value="121111"/>
+        <option name="BACKGROUND" value="#121111"/>
       </value>
     </option>
 
