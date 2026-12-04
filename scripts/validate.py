@@ -94,6 +94,9 @@ for attribute_name in ("TEXT", "DEFAULT_TEXT"):
         fail(f"{attribute_name} must explicitly set editor background to 121111.")
     if foreground is None or foreground.attrib.get("value") != "FCFCFC":
         fail(f"{attribute_name} must explicitly set editor foreground to FCFCFC.")
+    for editor_color in (background.attrib["value"], foreground.attrib["value"]):
+        if not re.fullmatch(r"[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?", editor_color):
+            fail(f"{attribute_name} editor colors must use unprefixed RGB/RGBA hex values.")
 
 colors = scheme.find("colors")
 if colors is None:
