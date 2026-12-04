@@ -6,16 +6,18 @@ IRIQODE follows the current VS Code 0.3.0 workbench palette: editor `#121111`, a
 
 ## Visual system
 
-| Foundation | Spectrum |
-| --- | --- |
-| Editor | `#121111` | Coral | `#FF806B` |
-| Base / activity | `#131211` | Pink | `#E995B9` |
-| Panels / tabs | `#141414` | Violet | `#C18BDF` |
-| Elevated UI | `#181818` | Indigo | `#9294F5` |
-| Borders | `#494848` | Blue · Cyan | `#73AFFF` · `#64D3DB` |
-| UI foreground | `#FCFCFC` | | |
+| UI layer | Color | Syntax role | Color |
+| --- | --- | --- | --- |
+| Editor / gutter | `#121111` | Coral | `#FF806B` |
+| Main toolbar | `#131211` | Pink | `#E995B9` |
+| Panels / tool-window headers | `#141414` | Violet | `#C18BDF` |
+| Elevated controls / tool windows | `#181818` | Indigo | `#9294F5` |
+| UI foreground | `#FCFCFC` | Blue / Cyan | `#73AFFF` / `#64D3DB` |
+| UI border | `#FCFCFC3D` | Selection foreground | `#FCFCFC` |
+| Editor selection | `#302F2C` | Popup / list selection | `#2A2926` |
+| UI hover | `#292825` | | |
 
-The editor scheme explicitly pins both `TEXT` and `DEFAULT_TEXT` to `#121111` with `#FCFCFC` foreground. Popup, menu, list, tree, table, selection, caret-row and gutter colors are independently defined. Syntax colors are unchanged.
+The editor scheme explicitly pins both `TEXT` and `DEFAULT_TEXT` to `#121111` with `#FCFCFC` foreground. Its exported color values use JetBrains' unprefixed RGB/RGBA XML format. Popup, menu, list, tree, table, selection, caret-row, indent-guide and gutter colors are independently defined. Syntax attributes are preserved unchanged.
 
 ## Development
 
@@ -53,4 +55,4 @@ This repository contains only the JetBrains implementation. The original VS Code
 
 ## Status
 
-Dark 0.3.0 palette port implemented. Descriptor validation and plugin packaging run in CI; final appearance still needs a visual check inside the target JetBrains IDE.
+Dark 0.3.0 palette port updated. Descriptor validation and plugin packaging run in CI; final appearance still requires visual verification inside the target JetBrains IDE.
