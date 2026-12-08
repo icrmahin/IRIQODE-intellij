@@ -2,11 +2,11 @@
 
 ## 0.1.0 — 2026-12-08
 
-- Added separate IRIQODE Dark and IRIQODE Light themes.
-- Registered both editor schemes as bundled schemes and linked them to their themes.
-- Added named UI colors and coordinated icon palettes.
-- Aligned minimum platform compatibility with Android Studio 2026.2.3.6.
-- Added dual-variant resource and syntax-parity tests.
+- Consolidated the plugin to one IRIQODE dark theme and one bundled editor scheme.
+- Added the original full-color IRIQODE SVG file and purpose-coloured folder icons from the pinned source submodule.
+- Registered native file and folder icon providers.
+- Expanded JetBrains workbench color coverage and neutralized inherited FileColor overlays.
+- Preserved the original IRIQODE syntax palette and Android Studio compatibility.
 
 
 ## 0.1.0 — 2026-11-30
