@@ -47,7 +47,7 @@ src/main/resources/
 └── IRIQODE.xml
 ```
 
-The theme descriptor uses UI keys verified against the target IntelliJ Platform metadata and links the editor color scheme. The editor scheme sets the code canvas, classic and New UI gutters, documentation/completion popup surface, syntax, caret, and selection colors.
+The theme descriptor maps the VS Code IRIQODE surface palette across the IDE shell, active and inactive tool-window headers, tool-window stripes/buttons, toolbar widgets, tabs, panels and status bar, using UI keys verified against the target IntelliJ Platform metadata. It links the editor color scheme. The editor scheme sets the code canvas, classic and New UI gutters, documentation/completion popup surface, syntax, caret, and selection colors. Both active and inactive chrome use the neutral-black IRIQODE layers instead of falling back to Darcula blue-gray surfaces.
 
 ## Scope
 
