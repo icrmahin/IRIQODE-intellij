@@ -432,5 +432,8 @@
       <option name="CSS.URL">
       <value><option name="FOREGROUND" value="64D3DB"/></value>
     </option>
+      <option name="DART_CONSTRUCTOR">
+      <value><option name="FOREGROUND" value="64D9DC"/></value>
+    </option>
   </attributes>
 </scheme>

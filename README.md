@@ -13,7 +13,7 @@ Light base: editor `#E9E8E2`, chrome `#E0DFD9`, panels `#E2E1DB`, sidebar `#E1E0
 
 Both theme JSON files use named-color aliases and `icons.ColorPalette`. Each theme links its own XML color scheme; both are registered using `com.intellij.bundledColorScheme`.
 
-The bundled editor schemes explicitly define IntelliJ's `DEFAULT_*` syntax attributes instead of relying on Darcula/Default fallbacks. They cover the shared editor tokens plus Java, Kotlin, XML, HTML and CSS highlighting, and include matching run-console ANSI colors, diff/VCS marks, caret, selection, gutter, indent guides and diagnostics. Dark and light variants keep the same IRIQODE syntax palette while using their own source-derived workbench and terminal colors.
+The bundled editor schemes explicitly define IntelliJ's `DEFAULT_*` syntax attributes instead of relying on Darcula/Default fallbacks. They cover the shared editor tokens plus Java, Kotlin, XML, HTML and CSS highlighting, and include matching run-console ANSI colors, diff/VCS marks, caret, selection, gutter, indent guides and diagnostics. The Flutter-specific `DART_CONSTRUCTOR` attribute is explicitly mapped to IRIQODE class teal. Dark and light variants keep the same IRIQODE syntax palette while using their own source-derived workbench and terminal colors.
 
 ## Resources
 
