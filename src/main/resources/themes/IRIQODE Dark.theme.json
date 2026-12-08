@@ -12,7 +12,7 @@
     "selectionSubtle": "#242321",
     "pressed": "#292825",
     "selection": "#2A2926",
-    "separator": "#4A4949",
+    "separator": "#FCFCFC33",
     "accentCyan": "#64D3DB",
     "accentIndigo": "#9294F5",
     "text": "#FCFCFC",
@@ -22,7 +22,7 @@
     "borderFine": "#FCFCFC33",
     "borderFocused": "#FCFCFC88",
     "borderInactive": "#FCFCFC55",
-    "indentSelected": "#8A8A8A"
+    "indentSelected": "#FCFCFC88"
   },
   "ui": {
     "Panel.background": "panel",

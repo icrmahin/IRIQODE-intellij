@@ -153,7 +153,7 @@
       <value><option name="FOREGROUND" value="AEB6C5"/></value>
     </option>
         <option name="BAD_CHARACTER">
-      <value><option name="FOREGROUND" value="FCFCFC"/></value>
+      <value><option name="FOREGROUND" value="FCFCFC"/><option name="BACKGROUND" value="FF6B78"/></value>
     </option>
     <option name="ERRORS_ATTRIBUTES"><value><option name="EFFECT_COLOR" value="FF6B78"/><option name="EFFECT_TYPE" value="1"/></value></option>
     <option name="WARNINGS_ATTRIBUTES"><value><option name="EFFECT_COLOR" value="F2B879"/><option name="EFFECT_TYPE" value="1"/></value></option>
