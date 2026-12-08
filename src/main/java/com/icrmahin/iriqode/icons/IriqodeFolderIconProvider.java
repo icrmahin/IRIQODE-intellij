@@ -21,8 +21,7 @@ public final class IriqodeFolderIconProvider extends IconProvider implements Dum
         VirtualFile file = directory.getVirtualFile();
         ProjectFileIndex index = ProjectRootManager.getInstance(directory.getProject()).getFileIndex();
         boolean projectRoot = index.isInContent(file) && file.equals(index.getContentRootForFile(file));
-        boolean open = (flags & Iconable.ICON_FLAG_OPEN) != 0;
 
-        return IriqodeIconRegistry.folderIcon(file, projectRoot, open);
+        return IriqodeIconRegistry.folderIcon(file, projectRoot);
     }
 }
