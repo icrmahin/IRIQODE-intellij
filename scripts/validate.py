@@ -218,7 +218,7 @@ for n,s in V.items():
   matches=a.findall(f"./option[@name='{k}']")
   if len(matches)!=1:fail(n+": missing or duplicate syntax token "+k)
   o=matches[0].find("./value/option[@name='FOREGROUND']")
-  if o is None or o.attrib.get("value")!=v:fail(n+": syntax color "+k+" changed)
+  if o is None or o.attrib.get("value")!=v:fail(n+": syntax color "+k+" changed")
  for name in ("LINE_COMMENT","BLOCK_COMMENT","DOC_COMMENT","DEFAULT_LINE_COMMENT","DEFAULT_BLOCK_COMMENT","DEFAULT_DOC_COMMENT"):
   f=a.find(f"./option[@name='{name}']/value/option[@name='FONT_TYPE']")
   if f is None or f.attrib.get("value")!="2":fail(n+": comments must remain italic: "+name)
