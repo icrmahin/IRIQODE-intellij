@@ -24,7 +24,6 @@ final class IriqodeIconRegistry {
     private static final Map<String, String> FILE_NAMES = new ConcurrentHashMap<>();
     private static final Map<String, String> FILE_EXTENSIONS = new ConcurrentHashMap<>();
     private static final Map<String, String> FOLDER_NAMES = new ConcurrentHashMap<>();
-    private static final Map<String, String> FOLDER_NAMES_EXPANDED = new ConcurrentHashMap<>();
     private static final Map<String, String> DEFAULTS = new ConcurrentHashMap<>();
     private static final Map<String, Icon> ICON_CACHE = new ConcurrentHashMap<>();
 
@@ -66,9 +65,6 @@ final class IriqodeIconRegistry {
                         case "D" -> {
                             if (parts.length == 3) putName(FOLDER_NAMES, parts[1], parts[2]);
                         }
-                        case "X" -> {
-                            if (parts.length == 3) putName(FOLDER_NAMES_EXPANDED, parts[1], parts[2]);
-                        }
                         case "Z" -> {
                             if (parts.length == 3) DEFAULTS.put(parts[1], parts[2]);
                         }
@@ -103,25 +99,18 @@ final class IriqodeIconRegistry {
         return loadIcon(iconId);
     }
 
-    static Icon folderIcon(VirtualFile directory, boolean projectRoot, boolean open) {
+    static Icon folderIcon(VirtualFile directory, boolean projectRoot) {
         String iconId;
         if (projectRoot) {
-            iconId = DEFAULTS.get(open ? "rootFolderExpanded" : "rootFolder");
+            iconId = DEFAULTS.get("rootFolder");
         } else {
             String name = directory.getName();
-            if (open) {
-                iconId = FOLDER_NAMES_EXPANDED.get(name);
-                if (iconId == null) {
-                    iconId = FOLDER_NAMES_EXPANDED.get(name.toLowerCase(Locale.ROOT));
-                }
-            } else {
-                iconId = FOLDER_NAMES.get(name);
-                if (iconId == null) {
-                    iconId = FOLDER_NAMES.get(name.toLowerCase(Locale.ROOT));
-                }
+            iconId = FOLDER_NAMES.get(name);
+            if (iconId == null) {
+                iconId = FOLDER_NAMES.get(name.toLowerCase(Locale.ROOT));
             }
             if (iconId == null) {
-                iconId = DEFAULTS.get(open ? "folderExpanded" : "folder");
+                iconId = DEFAULTS.get("folder");
             }
         }
         return loadIcon(iconId);
