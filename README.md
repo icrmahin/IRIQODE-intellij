@@ -3,7 +3,7 @@
 A single dark-only Android Studio theme using the exact IRIQODE VS Code neutral-black workbench palette, original spectral syntax colors, and full-color IRIQODE file/folder icons.
 
 - **Workbench:** editor `#121111`, main chrome `#131211`, panels `#141414`, elevated controls `#181818`, neutral text `#FCFCFC`.
-- **Project view:** the native IRIQODE full-color file icons and purpose-coloured folder icons, including open-folder variants.
+- **Project view:** the native IRIQODE full-color file icons and purpose-coloured folder icons.
 - **Syntax:** the original IRIQODE mappings remain unchanged.
 
 The [IRIQODE VS Code implementation](https://github.com/icrmahin/IRIQODE) remains the visual source of truth. The original SVGs are loaded from the pinned `vendor/iriqode-icons` submodule and bundled into this plugin. File-color overlays are neutralized to prevent inherited Darcula olive/khaki project-row tints.
