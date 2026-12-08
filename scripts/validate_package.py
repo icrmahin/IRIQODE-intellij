@@ -1,47 +1,31 @@
 #!/usr/bin/env python3
-"""Verify the built plugin ZIP contains all linked IRIQODE theme resources."""
+"""Inspect both variants in the built plugin ZIP."""
 from io import BytesIO
-import json
+import json,xml.etree.ElementTree as ET
 from pathlib import Path
-import xml.etree.ElementTree as ET
-from zipfile import BadZipFile, ZipFile
-
-DISTRIBUTIONS = Path("build/distributions")
-archives = sorted(DISTRIBUTIONS.glob("*.zip"))
-if not archives:
-    raise SystemExit("ERROR: no plugin ZIP found in build/distributions/")
-
-required = {"META-INF/plugin.xml", "IRIQODE.theme.json", "IRIQODE.xml"}
-validated = []
-
-for archive_path in archives:
+from zipfile import ZipFile,BadZipFile
+need={"META-INF/plugin.xml","themes/IRIQODE Dark.theme.json","themes/IRIQODE Light.theme.json","colors/IRIQODE Dark.xml","colors/IRIQODE Light.xml"}
+v={"IRIQODE Dark":("themes/IRIQODE Dark.theme.json","colors/IRIQODE Dark.xml","com.icrmahin.iriqode.dark"),"IRIQODE Light":("themes/IRIQODE Light.theme.json","colors/IRIQODE Light.xml","com.icrmahin.iriqode.light")}
+zips=sorted(Path("build/distributions").glob("*.zip"))
+if not zips:raise SystemExit("ERROR: no plugin zip")
+for zp in zips:
+ try:
+  with ZipFile(zp) as outer:
+   for name in [x for x in outer.namelist() if x.endswith(".jar")]:
     try:
-        with ZipFile(archive_path) as distribution:
-            for jar_name in (name for name in distribution.namelist() if name.endswith(".jar")):
-                try:
-                    with ZipFile(BytesIO(distribution.read(jar_name))) as plugin_jar:
-                        names = set(plugin_jar.namelist())
-                        if not required.issubset(names):
-                            continue
-                        plugin_xml = ET.fromstring(plugin_jar.read("META-INF/plugin.xml"))
-                        theme = json.loads(plugin_jar.read("IRIQODE.theme.json"))
-                        if theme.get("editorScheme") != "/IRIQODE.xml":
-                            continue
-                        provider = plugin_xml.find("./extensions/themeProvider")
-                        if provider is None or provider.attrib.get("path") != "/IRIQODE.theme.json":
-                            continue
-                        validated.append((archive_path.name, jar_name))
-                        break
-                except (BadZipFile, KeyError, json.JSONDecodeError, ET.ParseError):
-                    continue
-    except BadZipFile as exc:
-        raise SystemExit(f"ERROR: invalid distribution ZIP {archive_path}: {exc}")
-
-if not validated:
-    raise SystemExit(
-        "ERROR: plugin ZIP is missing plugin.xml, IRIQODE.theme.json, IRIQODE.xml, "
-        "or their required resource links."
-    )
-
-for distribution, jar in validated:
-    print(f"Validated packaged theme: {distribution} -> {jar}")
+     with ZipFile(BytesIO(outer.read(name))) as jar:
+      if not need.issubset(set(jar.namelist())):continue
+      p=ET.fromstring(jar.read("META-INF/plugin.xml"));e=p.find("./extensions[@defaultExtensionNs='com.intellij']")
+      if e is None:continue
+      providers={x.attrib.get("id"):x.attrib.get("path") for x in e.findall("./themeProvider")}
+      bundled={(x.attrib.get("id"),x.attrib.get("path")) for x in e.findall("./bundledColorScheme")}
+      for label,(jp,xp,pid) in v.items():
+       t=json.loads(jar.read(jp));s=ET.fromstring(jar.read(xp))
+       if t.get("name")!=label or t.get("editorScheme")!="/"+xp:raise ValueError(label+" editor link")
+       if providers.get(pid)!="/"+jp:raise ValueError(label+" provider")
+       if (label,"/"+xp[:-4]) not in bundled:raise ValueError(label+" bundle")
+       if s.attrib.get("name")!=label:raise ValueError(label+" scheme")
+      print("Both IRIQODE variants verified in "+zp.name+" / "+name);raise SystemExit(0)
+    except (BadZipFile,KeyError,json.JSONDecodeError,ET.ParseError):continue
+ except BadZipFile as e:raise SystemExit(str(e))
+raise SystemExit("ERROR: dual theme resources are not fully packaged")

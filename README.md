@@ -1,58 +1,47 @@
-# IRIQODE for JetBrains IDEs
+# IRIQODE for Android Studio
 
-A neutral-black dark theme for IntelliJ IDEA and other IntelliJ Platform-based IDEs.
+A dual-variant JetBrains theme port of the IRIQODE VS Code theme.
 
-IRIQODE follows the current VS Code 0.3.0 workbench palette: editor `#121111`, activity/base `#131211`, panels `#141414`, and elevated controls `#181818`. UI text uses `#FCFCFC`; borders use neutral white-blended gray. The existing spectral syntax palette is preserved.
+- **IRIQODE Dark** — layered neutral-black workbench, original spectral syntax palette.
+- **IRIQODE Light** — soft neutral-light workbench based on the existing IRIQODE VS Code Light palette, same syntax mappings.
 
-## Visual system
+The [IRIQODE VS Code implementation](https://github.com/icrmahin/IRIQODE) is the visual source of truth.
 
-| UI layer | Color | Syntax role | Color |
-| --- | --- | --- | --- |
-| Editor / gutter | `#121111` | Coral | `#FF806B` |
-| Main toolbar | `#131211` | Pink | `#E995B9` |
-| Panels / tool-window headers | `#141414` | Violet | `#C18BDF` |
-| Elevated controls / tool windows | `#181818` | Indigo | `#9294F5` |
-| UI foreground | `#FCFCFC` | Blue / Cyan | `#73AFFF` / `#64D3DB` |
-| UI border | `#FCFCFC3D` | Selection foreground | `#FCFCFC` |
-| Editor selection | `#302F2C` | Popup / list selection | `#2A2926` |
-| UI hover | `#292825` | | |
+Dark base: editor `#121111`, chrome `#131211`, panels `#141414`, elevated controls `#181818`, text `#FCFCFC`.
 
-The editor scheme explicitly pins both `TEXT` and `DEFAULT_TEXT` to `#121111` with `#FCFCFC` foreground. Its exported color values use JetBrains' unprefixed RGB/RGBA XML format. Popup, menu, list, tree, table, selection, caret-row, indent-guide and gutter colors are independently defined. Syntax attributes are preserved unchanged.
+Light base: editor `#E9E8E2`, chrome `#E0DFD9`, panels `#E2E1DB`, sidebar `#E1E0DA`, controls `#F0EFEA`, text `#292925`.
 
-## Development
+Both theme JSON files use named-color aliases and `icons.ColorPalette`. Each theme links its own XML color scheme; both are registered using `com.intellij.bundledColorScheme`.
 
-Requirements: JDK 21+ and Gradle 9.0+.
-
-```bash
-gradle buildPlugin
-gradle runIde
-```
-
-The packaged plugin ZIP is written to `build/distributions/`.
-
-## Install locally
-
-1. Build with `gradle buildPlugin`.
-2. Open **Settings → Plugins** in IntelliJ IDEA.
-3. Select the gear menu → **Install Plugin from Disk…**.
-4. Choose the ZIP from `build/distributions/`.
-5. Select **IRIQODE** under **Settings → Appearance & Behavior → Appearance**.
-
-## Project structure
+## Resources
 
 ```text
 src/main/resources/
 ├── META-INF/plugin.xml
-├── IRIQODE.theme.json
-└── IRIQODE.xml
+├── themes/IRIQODE Dark.theme.json
+├── themes/IRIQODE Light.theme.json
+├── colors/IRIQODE Dark.xml
+└── colors/IRIQODE Light.xml
 ```
 
-The theme descriptor maps the VS Code IRIQODE surface palette across the IDE shell, active and inactive tool-window headers, tool-window stripes/buttons, toolbar widgets, tabs, panels and status bar, using UI keys verified against the target IntelliJ Platform metadata. It links the editor color scheme. The editor scheme sets the code canvas, classic and New UI gutters, documentation/completion popup surface, syntax, caret, and selection colors. Both active and inactive chrome use the neutral-black IRIQODE layers instead of falling back to Darcula blue-gray surfaces.
+## Build and test
 
-## Scope
+Requirements: JDK 21+ and Gradle 9.0+.
 
-This repository contains only the JetBrains implementation. The original VS Code repository is not modified.
+```bash
+gradle clean buildPlugin
+python scripts/validate.py
+python scripts/validate_package.py
+```
 
-## Status
+CI targets Android Studio `2026.2.3.6` / IntelliJ Platform `262.10968.63`. It checks supported UI keys, aliases, theme/scheme registrations, editor canvases, syntax parity and ZIP contents.
 
-Dark 0.3.0 palette port. CI targets Android Studio 2026.2.3.6 (IntelliJ Platform 262.10968.63), rejects unverified UI keys, validates the editor scheme, builds the plugin, and checks the packaged resources. Final appearance still requires visual confirmation inside Android Studio.
+## Install
+
+1. Uninstall the previous IRIQODE plugin and restart Android Studio.
+2. Install the new ZIP using **Settings → Plugins → Gear → Install Plugin from Disk…**.
+3. Restart Android Studio.
+4. Open **Settings → Appearance & Behavior → Appearance → Theme** and select **IRIQODE Dark** or **IRIQODE Light**.
+5. If the editor colors do not switch with the theme, select the corresponding entry under **Settings → Editor → Color Scheme**.
+
+Minimum build `262`. Plugin version remains `0.1.0`.

@@ -38,7 +38,7 @@ jobs:
           gradle-version: "9.9.1"
 
       - name: Build IntelliJ plugin
-        run: gradle buildPlugin
+        run: gradle clean buildPlugin
 
       - name: Validate packaged plugin resources
         run: python scripts/validate_package.py

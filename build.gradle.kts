@@ -9,6 +9,6 @@ intellijPlatform {
         version = project.version.toString()
         description = "A spectral dark theme for JetBrains IDEs."
         vendor { name = "icrmahin"; url = "https://github.com/icrmahin" }
-        ideaVersion { sinceBuild = "252" }
+        ideaVersion { sinceBuild = "262" }
     }
 }

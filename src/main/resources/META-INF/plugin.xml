@@ -3,11 +3,14 @@
     <name>IRIQODE</name>
     <vendor url="https://github.com/icrmahin">icrmahin</vendor>
     <description><![CDATA[
-        <p>A spectral dark theme for JetBrains IDEs.</p>
-        <p>Deep near-black surfaces, restrained UI chrome, and expressive syntax colors.</p>
+        <p>IRIQODE: a layered neutral dark and light theme for JetBrains IDEs.</p>
+        <p>Two coordinated workbench variants with separately bundled editor color schemes, based on the IRIQODE VS Code palette.</p>
     ]]></description>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
-        <themeProvider id="com.icrmahin.iriqode.theme" path="/IRIQODE.theme.json"/>
+        <themeProvider id="com.icrmahin.iriqode.dark" path="/themes/IRIQODE Dark.theme.json"/>
+        <themeProvider id="com.icrmahin.iriqode.light" path="/themes/IRIQODE Light.theme.json"/>
+        <bundledColorScheme id="IRIQODE Dark" path="/colors/IRIQODE Dark"/>
+        <bundledColorScheme id="IRIQODE Light" path="/colors/IRIQODE Light"/>
     </extensions>
 </idea-plugin>
