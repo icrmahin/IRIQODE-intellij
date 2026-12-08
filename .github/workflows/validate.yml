@@ -40,6 +40,9 @@ jobs:
       - name: Build IntelliJ plugin
         run: gradle buildPlugin
 
+      - name: Validate packaged plugin resources
+        run: python scripts/validate_package.py
+
       - name: Upload plugin distribution
         uses: actions/upload-artifact@v4
         with:

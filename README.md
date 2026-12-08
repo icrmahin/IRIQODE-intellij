@@ -47,7 +47,7 @@ src/main/resources/
 └── IRIQODE.xml
 ```
 
-The theme descriptor defines the UI palette and links the editor color scheme. The editor scheme provides syntax and caret/selection colors.
+The theme descriptor uses UI keys verified against the target IntelliJ Platform metadata and links the editor color scheme. The editor scheme sets the code canvas, classic and New UI gutters, documentation/completion popup surface, syntax, caret, and selection colors.
 
 ## Scope
 
@@ -55,4 +55,4 @@ This repository contains only the JetBrains implementation. The original VS Code
 
 ## Status
 
-Dark 0.3.0 palette port updated. Descriptor validation and plugin packaging run in CI; final appearance still requires visual verification inside the target JetBrains IDE.
+Dark 0.3.0 palette port. CI targets Android Studio 2026.2.3.6 (IntelliJ Platform 262.10968.63), rejects unverified UI keys, validates the editor scheme, builds the plugin, and checks the packaged resources. Final appearance still requires visual confirmation inside Android Studio.

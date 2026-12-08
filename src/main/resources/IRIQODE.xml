@@ -7,6 +7,8 @@
     <option name="SELECTION_FOREGROUND" value="FCFCFC"/>
     <option name="LINE_NUMBERS_COLOR" value="FCFCFC66"/>
     <option name="GUTTER_BACKGROUND" value="121111"/>
+    <option name="EDITOR_GUTTER_BACKGROUND" value="121111"/>
+    <option name="DOCUMENTATION_COLOR" value="181818"/>
     <option name="INDENT_GUIDE" value="4A4949"/>
     <option name="SELECTED_INDENT_GUIDE" value="8A8A8A"/>
     <option name="RIGHT_MARGIN_COLOR" value="FCFCFC33"/>
