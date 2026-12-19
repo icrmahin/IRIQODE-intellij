@@ -1,32 +1,63 @@
-# IRIQODE for Android Studio
+# IRIQODE for IntelliJ-based IDEs
 
-A single dark-only Android Studio theme using the exact IRIQODE VS Code neutral-black workbench palette, original spectral syntax colors, and full-color IRIQODE file/folder icons.
+IRIQODE is a dark-only IDE theme built around a neutral-black workbench, the original IRIQODE spectral syntax palette, and full-color IRIQODE file and folder icons.
+
+## Included
 
 - **Workbench:** editor `#121111`, main chrome `#131211`, panels `#141414`, elevated controls `#181818`, neutral text `#FCFCFC`.
-- **Project view:** the native IRIQODE full-color file icons and purpose-coloured folder icons.
-- **Syntax:** the original IRIQODE mappings remain unchanged.
+- **Editor:** the original IRIQODE syntax color scheme.
+- **Project view:** full-color IRIQODE file icons and purpose-colored folder icons.
+- **One theme:** a single dark theme named **IRIQODE**.
 
-The [IRIQODE VS Code implementation](https://github.com/icrmahin/IRIQODE) remains the visual source of truth. The original SVGs are loaded from the pinned `vendor/iriqode-icons` submodule and bundled into this plugin. File-color overlays are neutralized to prevent inherited Darcula olive/khaki project-row tints.
+The [IRIQODE VS Code implementation](https://github.com/icrmahin/IRIQODE) is the visual source of truth. Original SVG artwork is loaded from the pinned `vendor/iriqode-icons` Git submodule and bundled into this plugin.
 
-## Build
+## Compatibility
 
-Requirements: JDK 21+, Gradle 9.9.1+, Python 3.
+The current build targets Android Studio `2026.2.3.6` / IntelliJ Platform build `262` and declares `sinceBuild=262`. Compatibility with other IDE products and versions must be verified before release.
+
+## Build from source
+
+Requirements:
+
+- JDK 21 or newer
+- Gradle (the project wrapper will be added before the first public release)
+- Python 3
+- Git with submodule support
+
+Clone the repository and initialize its icon source:
 
 ```bash
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/icrmahin/IRIQODE-intellij.git
+cd IRIQODE-intellij
 python scripts/prepare_icons.py
 python scripts/validate.py
 gradle clean buildPlugin
 python scripts/validate_package.py
 ```
 
-CI targets Android Studio `2026.2.3.6` / IntelliJ Platform `262.10968.63`. The package validator verifies the single dark theme, editor scheme, providers and every referenced SVG inside the plugin JAR.
+On Windows, use `py` instead of `python` if that is how Python is registered. If needed, set the Gradle property `-PpythonExecutable=py`.
 
-## Install
+## Install a local build
 
-1. Uninstall the previous IRIQODE plugin and restart Android Studio.
-2. Install `IRIQODE-intellij-0.1.0.zip` via **Settings → Plugins → Gear → Install Plugin from Disk…**
-3. Restart Android Studio.
-4. Select **IRIQODE** under **Settings → Appearance & Behavior → Appearance → Theme**.
+1. Build the plugin with `buildPlugin`.
+2. Locate the ZIP in `build/distributions/`.
+3. In the target IDE, open **Settings → Plugins → Gear → Install Plugin from Disk…**.
+4. Select the ZIP and restart the IDE.
+5. Select **IRIQODE** under **Settings → Appearance & Behavior → Appearance → Theme**.
 
-The full-color file and folder icons are provided by this plugin; no separate icon theme is required. Plugin version remains `0.1.0`.
+The bundled file and folder icons are provided by this plugin; no separate icon theme is required.
+
+## Marketplace status
+
+This repository is being prepared for JetBrains Marketplace publication. A successful local build, package validation, Plugin Verifier run, signing, and Marketplace review are required before publication. Do not treat this source repository as a published Marketplace release.
+
+## License
+
+IRIQODE is proprietary. The included [LICENSE](LICENSE) grants authorized users permission to install and use an unmodified copy, while restricting modification, redistribution, republication, sublicensing, and resale without prior written permission from the copyright holder.
+
+For permissions: **icrmahin@gmail.com**.
+
+## Source
+
+- Theme source: [IRIQODE for VS Code](https://github.com/icrmahin/IRIQODE)
+- Author: [icrmahin](https://github.com/icrmahin)
