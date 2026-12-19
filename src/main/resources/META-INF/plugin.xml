@@ -1,10 +1,10 @@
 <idea-plugin>
     <id>com.icrmahin.iriqode</id>
     <name>IRIQODE</name>
-    <vendor url="https://github.com/icrmahin">icrmahin</vendor>
+    <vendor email="icrmahin@gmail.com" url="https://github.com/icrmahin">icrmahin</vendor>
     <description><![CDATA[
-        <p>IRIQODE: a single dark-only neutral workbench theme with the original spectral syntax palette and full-color IRIQODE project icons.</p>
-        <p>The theme, editor scheme, file icons and semantic folder icons are bundled together.</p>
+        <p>IRIQODE is a dark-only IDE theme with a neutral workbench, the original spectral syntax palette, and full-color IRIQODE file and folder icons.</p>
+        <p>The theme, editor color scheme, file icons, and semantic folder icons are bundled together.</p>
     ]]></description>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
